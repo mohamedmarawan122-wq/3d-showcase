@@ -9,7 +9,7 @@ const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(50,1,.1,100);
 const group=new THREE.Group();scene.add(group);
 const small=Math.min(innerWidth,innerHeight)<700;
-const NT=small?170:260, NS=110, NP=small?14000:30000;
+const NT=small?220:420, NS=110, NP=small?14000:30000;
 
 const COMMON=`
 uniform float uTime;uniform float uReveal;uniform vec2 uMouse;uniform float uPulseT;
@@ -58,7 +58,7 @@ const tipMat=new THREE.ShaderMaterial({
   uniforms:{uTime:threadMat.uniforms.uTime,uReveal:threadMat.uniforms.uReveal,uMouse:threadMat.uniforms.uMouse,uPulseT:threadMat.uniforms.uPulseT,uPR:{value:DPR}},
   vertexShader:COMMON+`uniform float uPR;attribute float aId;varying float vF;
   void main(){float tt=min(1.,uReveal);vec4 mv=modelViewMatrix*vec4(curve(tt,aId),1.);
-    vF=smoothstep(.2,1.,uReveal);gl_PointSize=(34.+20.*fract(aId*91.))*uPR/(-mv.z)*1.;gl_Position=projectionMatrix*mv;}`,
+    vF=smoothstep(.2,1.,uReveal);gl_PointSize=(150.+170.*fract(aId*91.))*uPR/(-mv.z);gl_Position=projectionMatrix*mv;}`,
   fragmentShader:`varying float vF;void main(){vec2 p=gl_PointCoord-.5;float d=length(p);
     float g=exp(-d*d*28.)*(1.-smoothstep(.45,.5,d));gl_FragColor=vec4(vec3(1.,.5,.12)*g*1.4,g*vF);}`
 });
@@ -114,7 +114,7 @@ let portrait=false;
 function resize(){
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);
   camera.aspect=w/h;portrait=w/h<.9;
-  group.rotation.z=portrait?Math.PI/2:0;
+  group.rotation.z=portrait?Math.PI/2:0;group.position.set(portrait?0:1.1,portrait?-1.2:1.0,0);
   camera.updateProjectionMatrix();
 }
 addEventListener('resize',resize);resize();
